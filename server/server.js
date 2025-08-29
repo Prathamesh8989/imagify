@@ -1,0 +1,27 @@
+import express from 'express'
+import cors from 'cors'
+import 'dotenv/config'
+
+import connectDB from './config/mongodb.js'
+import userRouter from './routes/userRoutes.js'
+import imageRouter from './routes/imageRoutes.js'
+
+const PORT = process.env.PORT || 4000
+const app = express()
+
+// ✅ JSON & form data parsers (no need for body-parser)
+app.use(express.json())
+app.use(express.urlencoded({ extended: true }))
+
+app.use(cors())
+
+// ✅ connect to MongoDB
+await connectDB()
+
+// ✅ routes
+app.use('/api/user', userRouter)
+app.use('/api/image', imageRouter)
+
+app.get('/', (req, res) => res.send("API Working fine"))
+
+app.listen(PORT, () => console.log('Server running on port ' + PORT))
